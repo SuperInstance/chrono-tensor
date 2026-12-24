@@ -2,6 +2,13 @@
 
 **chrono-tensor is the temporal event format and recording layer for sovereign agent fleets — every state change is recorded as a 4D event (time/tick, channel/agent, intent, pressure) in one scrubbable multi-track stream.**
 
+**What is here:** a specification, not software. Nothing in this repo runs.
+[SPEC.md](SPEC.md) holds the testable rules; [docs/ideation/](docs/ideation/) is
+essay, with dated notes where a claim did not survive checking. A read-only audit
+([CT-READINESS.md](CT-READINESS.md), 2026-10-27) found the event format ready to
+implement, but the ring-buffer wrap and downmix rules have one blocking hole and
+need the author's decisions first.
+
 It is for builders of multi-agent and edge-fleet systems who need one shared answer to a narrow question: *in what format do we write down what happened, in time order, so that any node — or any later investigator — can replay it?*
 
 Today that record is scattered across per-node text logs, transcripts, and job histories with incompatible timestamps. chrono-tensor replaces that with a single event format: each event carries a tick (`tau`), a track (`kappa`, 0–15), an intent vector, and a pressure/velocity value (`theta`), plus provenance and cost. Sixteen tracks group events by kind — kinetics, semantic intent, spatial, regulation — so a run can be read as one multi-track score instead of sixteen separate logs.
